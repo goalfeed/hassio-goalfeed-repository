@@ -41,11 +41,13 @@ body:
     id: leagues
     attributes:
       label: Leagues / teams configured
-      description: What's in the add-on's Configuration tab (nhl_teams, mlb_teams, test_goals).
+      description: What's in the add-on's Configuration tab (nhl_teams, mlb_teams, iihf_teams, test_goals, broadcast_delay_seconds).
       placeholder: |
         nhl_teams: WPG,TOR
         mlb_teams: TOR
+        iihf_teams: CAN
         test_goals: false
+        broadcast_delay_seconds: 0
     validations:
       required: true
   - type: textarea

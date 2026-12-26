@@ -29,7 +29,7 @@ Examples of issues that belong in **`goalfeed/goalfeed`**:
 
 ## Repository layout
 
-```
+```text
 goalfeed/
   config.json   # Add-on manifest: name, version, supported arch, options/schema
   build.json     # Maps HA base images to each supported architecture
@@ -58,9 +58,11 @@ On every push to `main` (and on pull requests, in test mode), the
 
 The add-on's `Dockerfile` doesn't build Goalfeed from source — it downloads a prebuilt
 release binary from [goalfeed/goalfeed's GitHub Releases](https://github.com/goalfeed/goalfeed/releases)
-(pinned via the `GOALFEED_VERSION` build arg) matching the container's architecture, and
+(pinned via the `GOALFEED_VERSION` build arg and checked against the
+`GOALFEED_SHA256_*` build args) matching the container's architecture, and
 runs it via `run.sh`, which translates the add-on's Supervisor configuration options
-(`nhl_teams`, `mlb_teams`, `test_goals`) into `goalfeed` CLI flags.
+(`nhl_teams`, `mlb_teams`, `iihf_teams`, `test_goals`) into `goalfeed` CLI flags, and
+`broadcast_delay_seconds` into an environment variable.
 
 If you're changing what Goalfeed itself does, you need to change and release
 `goalfeed/goalfeed`, then bump `GOALFEED_VERSION` in this repo's `Dockerfile` — changes to

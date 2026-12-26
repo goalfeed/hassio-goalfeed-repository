@@ -25,13 +25,13 @@ In scope:
 Out of scope:
 - Home Assistant core/Supervisor itself — report those upstream to the
   [Home Assistant project](https://www.home-assistant.io/help/reporting_a_bug/).
-- The third-party, unofficial league APIs Goalfeed polls (NHL, MLB, NFL, CFL) —
+- The third-party, unofficial league APIs Goalfeed polls (NHL, MLB, IIHF and others) —
   Goalfeed doesn't control those services.
 
 ## Known security posture
 
-Goalfeed's REST/WebSocket API has **no authentication**, and its CORS policy is wide
-open (all origins allowed, credentials permitted). This is a deliberate, known trade-off,
+Goalfeed's REST/WebSocket API has **no authentication**. Browser cross-origin requests
+are only accepted from localhost, without credentials. This is a deliberate, known trade-off,
 not an oversight: the add-on is designed to sit behind Home Assistant's ingress (or on a
 trusted local network) and to be reachable only by devices you already trust on that
 network.

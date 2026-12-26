@@ -19,9 +19,11 @@ sidebar.
 
 1. Click the badge above, or in Home Assistant go to **Settings → Add-ons → Add-on
    Store**, open the **⋮** menu, choose **Repositories**, and add:
-   ```
+
+   ```text
    https://github.com/goalfeed/hassio-goalfeed-repository
    ```
+
 2. Install the **Goalfeed** add-on from the store.
 3. Open its **Configuration** tab, enter the team codes you want to watch, and start
    the add-on.
@@ -32,11 +34,12 @@ own documentation: [`goalfeed/DOCS.md`](goalfeed/DOCS.md) (also shown in the
 
 ## Which leagues can I configure?
 
-Through the add-on's Configuration UI, **NHL and MLB** teams are supported today
-(`nhl_teams`, `mlb_teams`, plus a `test_goals` toggle for testing automations). CFL and
-NFL client code exists in the underlying Goalfeed service, but neither league is listed
-as supported — live testing found both leagues' score tracking broken, so no goal event
-fires for either today. See
+Through the add-on's Configuration UI, **MLB, NHL and IIHF** teams are supported
+(`mlb_teams`, `nhl_teams`, `iihf_teams`; IIHF covers tournaments such as the World
+Juniors), plus a `test_goals` toggle for testing automations and
+`broadcast_delay_seconds` to line events up with your TV or stream. CFL and NFL client
+code exists in the underlying Goalfeed service, but neither league is offered in the
+add-on or listed as supported. See
 [`goalfeed/DOCS.md`](goalfeed/DOCS.md#limitations-and-known-issues) for details.
 
 ## Links
