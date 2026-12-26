@@ -9,30 +9,25 @@ sanitize_input() {
     echo "$1" | grep -oE '\b[a-zA-Z0-9]{2,3}\b' | paste -sd, -
 }
 
-# Check if mlb_teams has a value in the configuration
-if bashio::config.has_value 'mlb_teams'; then
-    MLB_TEAMS=$(bashio::config 'mlb_teams')
-    # Sanitize the input
-    MLB_TEAMS=$(sanitize_input "$MLB_TEAMS")
-    CMD+=" --mlb $MLB_TEAMS"
-fi
+# Add "--<flag> <codes>" for a teams option. Skip the flag when the option is
+# unset or nothing valid is left after sanitizing: an empty value would make
+# Goalfeed read the next argument as the team list.
+add_teams() {
+    local option="$1" flag="$2" teams
+    if bashio::config.has_value "$option"; then
+        teams=$(sanitize_input "$(bashio::config "$option")") || teams=""
+        if [ -n "$teams" ]; then
+            CMD+=" --$flag $teams"
+        else
+            bashio::log.warning "Ignoring $option: no valid team codes in it"
+        fi
+    fi
+}
 
-# Check if nhl_teams has a value in the configuration
-if bashio::config.has_value 'nhl_teams'; then
-    NHL_TEAMS=$(bashio::config 'nhl_teams')
-    # Sanitize the input
-    NHL_TEAMS=$(sanitize_input "$NHL_TEAMS")
-    CMD+=" --nhl $NHL_TEAMS"
-fi
-
-# Check if iihf_teams has a value in the configuration (IIHF tournaments such
-# as the World Juniors; needs Goalfeed 1.0.54 or later for --iihf)
-if bashio::config.has_value 'iihf_teams'; then
-    IIHF_TEAMS=$(bashio::config 'iihf_teams')
-    # Sanitize the input
-    IIHF_TEAMS=$(sanitize_input "$IIHF_TEAMS")
-    CMD+=" --iihf $IIHF_TEAMS"
-fi
+add_teams 'mlb_teams' 'mlb'
+add_teams 'nhl_teams' 'nhl'
+# IIHF tournaments such as the World Juniors (needs Goalfeed 1.0.54 or later)
+add_teams 'iihf_teams' 'iihf'
 
 if bashio::config.true 'test_goals'; then
     CMD+=" --test-goals"

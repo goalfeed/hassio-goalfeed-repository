@@ -1,6 +1,10 @@
 # Changelog
 
 ### Unreleased
+- The image build checks the sha256 of the Goalfeed release archive and
+  fails on a mismatch
+- A teams option with no valid team codes is now skipped with a warning
+  instead of passing an empty value to Goalfeed
 - Goalfeed 1.0.55: security and dependency updates (built with Go 1.26,
   fixes all open Go module alerts and the web page's axios alerts)
 - Goalfeed 1.0.54: IIHF support works again, following the 2027 World Junior
