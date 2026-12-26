@@ -19,10 +19,14 @@ RUN ARCH=$(uname -m) && \
     esac && \
     echo https://github.com/goalfeed/goalfeed/releases/download/${GOALFEED_VERSION}/goalfeed_${FILE_VERSION}_linux_${BINARY_ARCH}.tar.gz && \
     wget -O /tmp/goalfeed.tar.gz https://github.com/goalfeed/goalfeed/releases/download/${GOALFEED_VERSION}/goalfeed_${FILE_VERSION}_linux_${BINARY_ARCH}.tar.gz && \
-    if ! echo "${EXPECTED_SHA256}" | grep -qE '^[0-9a-f]{64}$'; then echo "No valid sha256 pinned for ${BINARY_ARCH}" >&2; exit 1; fi && \
-    echo "${EXPECTED_SHA256}  /tmp/goalfeed.tar.gz" | sha256sum -c - && \
+    case "${EXPECTED_SHA256}" in \
+    *[!0-9a-f]*|"") echo "No valid sha256 pinned for ${BINARY_ARCH}" >&2; exit 1 ;; \
+    esac && \
+    if [ "${#EXPECTED_SHA256}" -ne 64 ]; then echo "No valid sha256 pinned for ${BINARY_ARCH}" >&2; exit 1; fi && \
+    echo "${EXPECTED_SHA256}  /tmp/goalfeed.tar.gz" > /tmp/goalfeed.sha256 && \
+    sha256sum -c /tmp/goalfeed.sha256 && \
     tar -xzf /tmp/goalfeed.tar.gz -C / && \
-    rm /tmp/goalfeed.tar.gz && \
+    rm /tmp/goalfeed.tar.gz /tmp/goalfeed.sha256 && \
     chmod +x ./goalfeed
 
 COPY run.sh /
