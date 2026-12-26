@@ -1,6 +1,8 @@
 # Changelog
 
 ### Unreleased
+- Goalfeed 1.0.55: security and dependency updates (built with Go 1.26,
+  fixes all open Go module alerts and the web page's axios alerts)
 - Goalfeed 1.0.54: IIHF support works again, following the 2027 World Junior
   Championship through the IIHF game-center feed
 - Added the `iihf_teams` option (comma-separated IIHF country codes, for
