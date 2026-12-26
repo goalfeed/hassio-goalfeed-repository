@@ -1,6 +1,10 @@
 # Changelog
 
 ### Unreleased
+- Goalfeed 1.0.54: IIHF support works again, following the 2027 World Junior
+  Championship through the IIHF game-center feed
+- Added the `iihf_teams` option (comma-separated IIHF country codes, for
+  example CAN,USA) to watch IIHF teams
 - Added the `broadcast_delay_seconds` option, which holds back goal events
   and sensor updates so they line up with your TV or stream (default 0, off)
 

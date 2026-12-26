@@ -5,6 +5,11 @@ configuration:
   mlb_teams:
     name: MLB teams
     description: Comma-separated MLB team codes, for example TOR,NYY.
+  iihf_teams:
+    name: IIHF teams
+    description: >-
+      Comma-separated IIHF country codes for IIHF tournaments such as the
+      World Juniors, for example CAN,USA.
   test_goals:
     name: Test goals
     description: Fire a test goal every minute, for building automations.

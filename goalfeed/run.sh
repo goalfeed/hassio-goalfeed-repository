@@ -25,6 +25,15 @@ if bashio::config.has_value 'nhl_teams'; then
     CMD+=" --nhl $NHL_TEAMS"
 fi
 
+# Check if iihf_teams has a value in the configuration (IIHF tournaments such
+# as the World Juniors; needs Goalfeed 1.0.54 or later for --iihf)
+if bashio::config.has_value 'iihf_teams'; then
+    IIHF_TEAMS=$(bashio::config 'iihf_teams')
+    # Sanitize the input
+    IIHF_TEAMS=$(sanitize_input "$IIHF_TEAMS")
+    CMD+=" --iihf $IIHF_TEAMS"
+fi
+
 if bashio::config.true 'test_goals'; then
     CMD+=" --test-goals"
 fi

@@ -1,8 +1,8 @@
 {
   "name": "Goalfeed",
-  "version": "1.0.53",
+  "version": "1.0.54",
   "slug": "goalfeed",
-  "description": "A service that will provide \"goal\" events within Home Assistant whenever your favourite MLB or NHL team scores.",
+  "description": "A service that will provide \"goal\" events within Home Assistant whenever your favourite MLB, NHL or IIHF team scores.",
   "url": "https://github.com/goalfeed/hassio-goalfeed-repository/tree/main/goalfeed",
   "arch": [
     "aarch64",
@@ -24,12 +24,14 @@
   "options": {
     "nhl_teams": "",
     "mlb_teams": "",
+    "iihf_teams": "",
     "test_goals": false,
     "broadcast_delay_seconds": 0
   },
   "schema": {
     "mlb_teams": "str?",
     "nhl_teams": "str?",
+    "iihf_teams": "str?",
     "test_goals": "bool",
     "broadcast_delay_seconds": "float(0,900)"
   }
