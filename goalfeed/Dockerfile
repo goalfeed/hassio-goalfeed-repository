@@ -3,11 +3,11 @@ ARG BUILD_FROM
 FROM $BUILD_FROM
 
 # Set the version of the goalfeed binary you want to fetch
-ARG GOALFEED_VERSION=v1.0.55
+ARG GOALFEED_VERSION=v1.0.56
 # sha256 of each release archive, from that release's goalfeed_<version>_checksums.txt.
 # Update these together with GOALFEED_VERSION; the build fails if they do not match.
-ARG GOALFEED_SHA256_AMD64=168f8582420abc3f10bb3ca78cdc14638006b5b3243dc5c261a6af4b13ccfe7d
-ARG GOALFEED_SHA256_ARM64=345ad4f796a1d70d7a8af14bb6e14226c7accd185a23052e239da0276ef1c0bd
+ARG GOALFEED_SHA256_AMD64=5899c21d87927026d31a7e5905f8812019d3e2b901ba874bde3c8c9eff605fc0
+ARG GOALFEED_SHA256_ARM64=8f8dde9de95f6c2d87d85b57b5dbce6449d52d70b656446936d11ea8f838cdcd
 
 
 RUN ARCH=$(uname -m) && \
