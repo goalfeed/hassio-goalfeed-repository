@@ -147,7 +147,9 @@ jobs:
           echo ""
           echo "Expected target path: /data/${{ matrix.addon }}"
           echo "Files that should be at target:"
-          ls -la "${{ matrix.addon }}/" | grep -E "(config|build)\.json"
+          for f in "${{ matrix.addon }}/config.json" "${{ matrix.addon }}/build.json"; do
+            if [ -e "$f" ]; then ls -la "$f"; fi
+          done
 
       - name: Build ${{ matrix.addon }} add-on (Direct Docker)
         if: steps.check.outputs.build_arch == 'true'
