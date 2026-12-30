@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Goalfeed 1.0.57
 - Goalfeed 1.0.56
 - The image build checks the sha256 of the Goalfeed release archive and
   fails on a mismatch
